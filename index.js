@@ -31,8 +31,11 @@ app.use((req, res) => {
   res.status(404).send({ error: "Recurso no encontrado" });
 });
 
-app.listen(PORT, () => {
-  console.log(`Servicio corriendo en http://localhost:${PORT}`);
-});
+// En Vercel no se abre un puerto: solo se exporta la app
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Servicio corriendo en http://localhost:${PORT}`);
+  });
+}
 
 export default app;
